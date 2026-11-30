@@ -128,18 +128,6 @@ Wayland 下候选条为 Fcitx5 classicui 样式；可正常选词上屏。
 
 ---
 
-## 上传 GitHub Release
-
-Attach binaries：
-
-- `Win64-Setup.exe`
-- `damang-ime_0.1.2_amd64.deb`
-- `damang-ime-0.1.2.x86_64.rpm`
-
-可将本文作为 Release 说明正文。
-
----
-
 ## 常见问题
 
 **Q：apt 找不到包？**  
