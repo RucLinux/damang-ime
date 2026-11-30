@@ -32,3 +32,124 @@ F9：首选旁边显示全拼或全码，方便练习
 
 ![候选条](https://github.com/RucLinux/damang-ime/blob/main/0bf6c30c-4427-4ee2-ae62-ad042f1d3ad1.png)
 ![候选条](https://github.com/RucLinux/damang-ime/blob/main/1a49673e-7e1d-43dc-853d-eb5eca47f466.png)
+
+
+# 大蟒输入法 0.1.2
+
+**更新日期：2026-11-30**
+
+拼音 + 五笔 86 + 五笔 98。支持 Windows、Deepin/Debian（deb）、Fedora（rpm）。
+
+---
+
+## 本次更新了什么（0.1.2）
+
+### Windows
+- **兼容 32 位与 64 位应用**：同时提供 x64 / x86 TIP（解决 WPS 等 32 位程序无法加载大蟒的问题）。
+- 安装包内含 `x86\` 目录中的 32 位 `damang_tsf.dll`、`ime_core.dll`，并分别注册。
+- 五笔 **86 / 98 互斥**（默认 86；设置或 **F4** 切换，不再混用）。
+
+### Linux（Deepin deb / Fedora rpm）
+- 版本号统一为 **0.1.2**。
+- 五笔 86 / 98 互斥与 Windows 对齐。
+- **Fedora GNOME Wayland**：候选条改为走 Fcitx5 classicui，Wayland 下可正常显示候选（外观为系统 classicui 风格）。
+- **Deepin 等 X11**：仍使用原来的**自绘漂亮候选条**（同一套源码按会话自动分流，互不影响）。
+
+### 说明
+- 同一套源码：X11 → 自绘候选条；Wayland → Fcitx5 classicui。
+- 重发 deb 不会把 Deepin（X11）变成 classicui；只有 Wayland 会话才会走新路径。
+
+---
+
+## 怎么更新
+
+请先下载本 Release 对应附件，再按系统操作。
+
+| 系统 | 附件 |
+|------|------|
+| Windows 10/11 | `Win64-Setup.exe` |
+| Deepin / Debian | `damang-ime_0.1.2_amd64.deb` |
+| Fedora | `damang-ime-0.1.2.x86_64.rpm` |
+
+### Windows
+
+1. 如有旧版，先在「应用和功能」卸载，或运行旧目录下的 `Uninstall.exe`。
+2. **右键 → 以管理员身份运行** 新的 `Win64-Setup.exe`。
+3. 装完后关闭仍占用输入法的软件（含 WPS），再重新打开。
+4. 任务栏切换到「大蟒输入法」验证；WPS 内也应能出候选。
+
+### Deepin / Debian（deb）
+
+```bash
+sudo apt install ./damang-ime_0.1.2_amd64.deb
+# 若已装过旧版，可用：
+# sudo apt install --reinstall ./damang-ime_0.1.2_amd64.deb
+fcitx5-remote -r
+```
+
+- 必须带 `./` 路径。  
+- `fcitx5-remote -r` 不要加 sudo。  
+- 若列表里没有大蟒：用 `fcitx5-config-qt` 添加「大蟒输入法」。
+
+### Fedora（rpm）
+
+```bash
+sudo dnf install ./damang-ime-0.1.2.x86_64.rpm
+# 已装旧版时：
+# sudo dnf reinstall ./damang-ime-0.1.2.x86_64.rpm
+fcitx5-remote -r
+```
+
+建议安装 [Kimpanel](https://extensions.gnome.org/extension/261/kimpanel/) 扩展，注销重登后便于顶栏切换。  
+Wayland 下候选条为 Fcitx5 classicui 样式；可正常选词上屏。
+
+---
+
+## 日常使用（各平台相同）
+
+| 操作 | 说明 |
+|------|------|
+| 中 / 英 | 单独 **Shift** |
+| 拼音 ↔ 五笔86 ↔ 五笔98 | **F4** |
+| 全角 / 半角 | **Shift + 空格** |
+| 选词 | 空格或 **1–9** |
+| 偏好设置 | Windows：`damang_settings.exe`；Linux：`damang-settings` |
+
+---
+
+## 安装与卸载速查
+
+| 项目 | Windows | Deepin / Debian | Fedora |
+|------|---------|-----------------|--------|
+| 安装 | 管理员运行 Setup | `sudo apt install ./….deb` | `sudo dnf install ./….rpm` |
+| 装完 | 语言 → 键盘确认 | `fcitx5-remote -r` | 同上，建议 Kimpanel |
+| 卸载 | 应用和功能 / Uninstall | `sudo apt remove damang-ime` | `sudo dnf remove damang-ime` |
+| 候选条 | 自绘 | X11 自绘 | Wayland：classicui |
+
+---
+
+## 上传 GitHub Release
+
+Attach binaries：
+
+- `Win64-Setup.exe`
+- `damang-ime_0.1.2_amd64.deb`
+- `damang-ime-0.1.2.x86_64.rpm`
+
+可将本文作为 Release 说明正文。
+
+---
+
+## 常见问题
+
+**Q：apt 找不到包？**  
+用带路径的本地包：`./damang-ime_0.1.2_amd64.deb`。
+
+**Q：Windows 下 WPS 仍英文？**  
+确认已装 **0.1.2**（含 x86 TIP）；完全退出 WPS 后再开；切换到大蟒。
+
+**Q：Fedora 候选条样式和 Deepin 不一样？**  
+正常。Wayland 用 classicui，Deepin/X11 用自绘条。
+
+**Q：Fedora 选 GNOME on Xorg 进不去？**  
+Fedora 44 官方 GNOME 以 Wayland 为主，不必强切 Xorg；用当前 Wayland + 0.1.2 rpm 即可。
