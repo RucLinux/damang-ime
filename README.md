@@ -33,6 +33,38 @@ F9：首选旁边显示全拼或全码，方便练习
 ![候选条](https://github.com/RucLinux/damang-ime/blob/main/0bf6c30c-4427-4ee2-ae62-ad042f1d3ad1.png)
 ![候选条](https://github.com/RucLinux/damang-ime/blob/main/1a49673e-7e1d-43dc-853d-eb5eca47f466.png)
 
+# 版本更新
+
+## 大蟒输入法 0.1.3（2026-12-10）
+
+本次更新：
+
+- 状态栏改为 英 / 拼 / 五 / 繁 / 全 / 半，不再叠「中86」
+- F4 只切换拼音 ↔ 五笔；86 / 98 改到偏好设置里选
+- 默认半角数字；Shift+数字出符号；Shift+字母出半角大写英文
+- 五笔单码即可出候选并提示后续编码
+- 候选条 :: 可正常打开偏好设置
+- Firefox 候选条定位更稳
+
+更新方法：下载对应系统的 **0.1.3** 安装包，覆盖安装即可（Linux 装完执行一次 `fcitx5-remote -r`）。
+
+| 系统 | 附件 |
+|------|------|
+| Windows 10/11 | `Win64-Setup.exe` |
+| Deepin / Debian | `damang-ime_0.1.3_amd64.deb` |
+| Fedora | `damang-ime-0.1.3.x86_64.rpm` |
+
+```bash
+# Deepin / Debian
+sudo apt install ./damang-ime_0.1.3_amd64.deb
+fcitx5-remote -r
+
+# Fedora
+sudo dnf install ./damang-ime-0.1.3.x86_64.rpm
+fcitx5-remote -r
+```
+
+---
 
 # 大蟒输入法 0.1.2
 
